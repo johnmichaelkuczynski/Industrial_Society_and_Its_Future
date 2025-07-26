@@ -1,43 +1,45 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { bookContent as paperContent } from "@shared/book-content";
 
-// Create a table of contents based on "The Analysis of Analysis" content
+// Create a table of contents based on "Industrial Society and Its Future" content
 const createTableOfContents = () => {
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [
-    // Introduction to Analytic Philosophy
-    { id: "section-1", title: "Philosophy as Categorical Analysis", level: 0 },
-    { id: "section-2", title: "Frege's Logical Form Principle", level: 0 },
-    { id: "section-3", title: "Grammatical vs. Logical Structure", level: 0 },
-    { id: "section-4", title: "Ontological Conservatism", level: 0 },
+    // Introduction 
+    { id: "section-1", title: "Introduction - Industrial Revolution", level: 0 },
+    { id: "section-2", title: "The Psychology of Modern Leftism", level: 0 },
+    { id: "section-3", title: "Feelings of Inferiority", level: 1 },
+    { id: "section-4", title: "Oversocialization", level: 1 },
     
-    // Intentionality and Representation
-    { id: "section-5", title: "Brentano and Intentionality", level: 0 },
-    { id: "section-6", title: "Epistemological Problems", level: 0 },
-    { id: "section-7", title: "Propositions vs. Sentences", level: 0 },
-    { id: "section-8", title: "The Picture Theory", level: 0 },
+    // Core Arguments
+    { id: "section-5", title: "The Power Process", level: 0 },
+    { id: "section-6", title: "Surrogate Activities", level: 1 },
+    { id: "section-7", title: "Autonomy", level: 1 },
+    { id: "section-8", title: "Sources of Social Problems", level: 0 },
     
-    // Language and Meaning
-    { id: "section-9", title: "Wittgenstein's Early Philosophy", level: 0 },
-    { id: "section-10", title: "Logical Atomism", level: 0 },
-    { id: "section-11", title: "Elementary Propositions", level: 0 },
-    { id: "section-12", title: "Truth Functions", level: 0 },
+    // Technology and Society
+    { id: "section-9", title: "Disruption of the Power Process", level: 0 },
+    { id: "section-10", title: "How Some People Adjust", level: 1 },
+    { id: "section-11", title: "The Motives of Scientists", level: 1 },
+    { id: "section-12", title: "The Nature of Freedom", level: 0 },
     
-    // Formal Logic and Mathematics
-    { id: "section-13", title: "Formal Systems", level: 0 },
-    { id: "section-14", title: "Consistency and Completeness", level: 0 },
-    { id: "section-15", title: "Gödel's Theorems", level: 0 },
-    { id: "section-16", title: "Mathematical Logic", level: 0 },
+    // Industrial System
+    { id: "section-13", title: "Some Principles of History", level: 0 },
+    { id: "section-14", title: "Industrial-Technological Society", level: 0 },
+    { id: "section-15", title: "The 'Bad' Parts of Technology", level: 1 },
+    { id: "section-16", title: "Technology is a More Powerful Social Force", level: 1 },
     
-    // Advanced Topics
-    { id: "section-17", title: "Semantic Theory", level: 0 },
-    { id: "section-18", title: "Empiricism and Pictures", level: 0 },
-    { id: "section-19", title: "Formal Entailment", level: 0 },
-    { id: "section-20", title: "Geometric Axioms", level: 0 },
+    // Future and Solutions
+    { id: "section-17", title: "The Restriction of Freedom", level: 0 },
+    { id: "section-18", title: "Technology as a Social Institution", level: 0 },
+    { id: "section-19", title: "Revolution Easier than Reform", level: 0 },
+    { id: "section-20", title: "Control of Human Behavior", level: 0 },
     
-    // Metaphysical Questions
-    { id: "section-21", title: "Logic of Non-existence", level: 0 },
-    { id: "section-22", title: "Religion and Morality", level: 0 },
-    { id: "section-23", title: "Geometry and Space", level: 0 }
+    // Political Analysis
+    { id: "section-21", title: "Human Race at a Crossroads", level: 0 },
+    { id: "section-22", title: "Human Suffering", level: 0 },
+    { id: "section-23", title: "The Future", level: 0 },
+    { id: "section-24", title: "Strategy", level: 0 },
+    { id: "section-25", title: "Two Kinds of Technology", level: 0 }
   ];
   
   return tableOfContents;
@@ -58,29 +60,31 @@ export default function NavigationSidebar() {
     // If not found, try to find the content by searching text
     if (!element) {
       const titleMap: { [key: string]: string } = {
-        "section-1": "Philosophy as the analysis of the categories in terms of which understand the world",
-        "section-2": "(FL) When people have an obviously correct belief that seems to have an absurd consequence",
-        "section-3": "What all this shows is that \"someone\" isn't in the same category as \"John\" and \"Ethel.\"",
-        "section-4": "As a general rule, analytic philosophers do not try to solve philosophical problems by \"ontologizing\"",
-        "section-5": "Your visual perception of yesterday, unlike your visual perception of today, encoded a true existence-claim",
-        "section-6": "Here's an example from epistemology. You couldn't see the book in front of you",
-        "section-7": "Even though Frege's work inspired many to identify philosophy with sentence-analysis",
-        "section-8": "According to the picture-theory, to understand a proposition is to know what would be the case",
-        "section-9": "The TLP holds that there is a class of propositions-elementary propositions",
-        "section-10": "According to the TLP, every proposition that isn't elementary is a truth-function",
-        "section-11": "Consider the sentence-type: \"x is red.\" Obviously, depending on the value assigned to \"x,\"",
-        "section-12": "But the truth-functional analysis of logical connectives doesn't give us the whole story",
-        "section-13": "Let's consider what it is for a statement to be formally valid",
-        "section-14": "But what does it mean to say that a formal system is consistent or complete?",
-        "section-15": "In 1931, Kurt Gödel proved that any formal system capable of expressing arithmetic",
-        "section-16": "The fact that D1 is a picture of a smiling person may obviously make it easier",
-        "section-17": "L. The fact that D1 is a picture of a smiling person may obviously make it easier for people",
-        "section-18": "But there couldn't possibly be any strictly perceptual way of knowing that those conversions",
-        "section-19": "One of the main contentions of the TLP is that all entailment is formal entailment",
-        "section-20": "(HA98) If x's length is one unit, and y's length is 2 units, then there is no length L",
-        "section-21": "Are inferences concerning the non-existent (e.g., \"if Zeus is tall, then at least one god is tall\")",
-        "section-22": "What is the relationship between religion and morality? Can there be valid moral codes",
-        "section-23": "In (1)-(5), the words \"line\" and 'space' are functioning as variables, not as constants"
+        "section-1": "The Industrial Revolution and its consequences have been a disaster for the human race",
+        "section-2": "Almost everyone will agree that we live in a deeply troubled society",
+        "section-3": "By \"feelings of inferiority\" we mean not only inferiority feelings in the strict sense",
+        "section-4": "Moreover the thought and the behavior of the oversocialized person are more restricted",
+        "section-5": "Human beings have a need (probably based in biology) for something that we will call the \"power process.\"",
+        "section-6": "We use the term \"surrogate activity\" to designate an activity that is directed toward an artificial goal",
+        "section-7": "Autonomy as a part of the power process may not be necessary for every individual",
+        "section-8": "We attribute the social and psychological problems of modern society to the fact that that society",
+        "section-9": "We divide human drives into three groups: (1) those drives that can be satisfied",
+        "section-10": "Among the abnormal conditions present in modern industrial society are excessive density",
+        "section-11": "Science and technology provide the most important examples of surrogate activities",
+        "section-12": "We are going to argue that industrial-technological society cannot be reformed",
+        "section-13": "Think of history as being the sum of two components: an erratic component",
+        "section-14": "Of the three groups we have defined, disruption of the power process",
+        "section-15": "The foregoing principles help to show how hopelessly difficult it would be to reform",
+        "section-16": "As explained in paragraphs 65-67, 70-73, modern man is strapped down",
+        "section-17": "Imagine a society that subjects people to conditions that make them",
+        "section-18": "Technology advances with great rapidity and threatens freedom at many different points",
+        "section-19": "We suggest that the obsession of many people (especially scientists and engineers)",
+        "section-20": "Human behavior has a largely biological basis. Most psychologists",
+        "section-21": "The industrial-technological system may survive or it may break down",
+        "section-22": "The degree of personal freedom that exists in a society is determined more",
+        "section-23": "Consider the hypothetical case of a man who can have anything he wants",
+        "section-24": "The leftist is oriented toward large-scale collectivism",
+        "section-25": "Throughout this article we've made imprecise statements"
       };
       
       const searchText = titleMap[id];

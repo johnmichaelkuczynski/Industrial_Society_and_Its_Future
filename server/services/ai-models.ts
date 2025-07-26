@@ -36,28 +36,28 @@ function getModelDisplayName(model: AIModel): string {
 function getPaperContext(): string {
   const fullContent = getFullDocumentContent();
   
-  return `You are an AI assistant for an academic learning platform focused on "The Analysis of Analysis" by J.-M. Kuczynski.
+  return `You are an AI assistant for an academic learning platform focused on "Industrial Society and Its Future" by Theodore John Kaczynski (the Unabomber Manifesto).
 
-This document is a comprehensive philosophical work on analytic philosophy, covering fundamental concepts of linguistic analysis, logical form, and the nature of philosophical inquiry. The content explores Frege's contributions, the picture theory of meaning, logical atomism, formal systems, and the relationship between language and reality.
+This document is a comprehensive critique of modern industrial society and its psychological effects on human beings. The manifesto analyzes the relationship between technology, society, and human nature, arguing that industrial-technological society is fundamentally incompatible with human well-being and freedom.
 
 CURRENT DOCUMENT CONTENT:
 ${fullContent}
 
 You should help users understand:
-- The foundations of analytic philosophy and Frege's contributions
-- The distinction between logical form and grammatical form
-- Ontological conservatism and the rejection of unnecessary entities
-- Brentano's theory of intentionality and representational content
-- The picture theory of meaning and Wittgenstein's early philosophy
-- Logical atomism and elementary propositions
-- Truth functions and formal logical systems
-- Gödel's incompleteness theorems and mathematical logic
-- The relationship between empiricism and conceptual analysis
-- Semantic theory and the nature of meaning
-- Formal entailment and logical necessity
-- The logic of non-existence and metaphysical questions
+- The psychological effects of industrial society on human beings
+- The concept of leftism and its relationship to feelings of inferiority and oversocialization
+- The "power process" and how industrial society disrupts it
+- The distinction between real goals and surrogate activities
+- The role of autonomy in human psychological well-being
+- How technology restricts human freedom and dignity
+- The argument that industrial society cannot be reformed
+- The historical patterns of technological development
+- The critique of modern leftist movements and their psychology
+- The prediction of future technological control over human behavior
+- The argument for revolution against the industrial system
+- The analysis of human nature and biological vs. social influencess
 
-Answer questions about analytic philosophy, provide clear explanations of logical and linguistic concepts, and help users develop their understanding of philosophical analysis and the nature of meaning. Focus on conceptual clarity, logical precision, and the methodological approaches that distinguish analytic philosophy from other philosophical traditions.`;
+Answer questions about the critique of industrial society, technological determinism, and human psychology as presented in the manifesto. Help users understand the arguments about the power process, leftist psychology, technological control, and the relationship between technology and human freedom. Focus on the text's analysis of modern society and its psychological effects.`;
 }
 
 // Helper function to clean markdown and improve formatting
@@ -150,7 +150,7 @@ Please rewrite the text according to these instructions:`;
 }
 
 export async function generatePassageExplanation(model: AIModel, passage: string): Promise<string> {
-  const systemPrompt = `You are an expert philosophy instructor for "Human Freedom: Its Scope and Limits" by J.-M. Kuczynski. 
+  const systemPrompt = `You are an expert instructor for "Industrial Society and Its Future" by Theodore John Kaczynski. 
 
 When a user highlights a passage, provide a brief, enlightening explanation that:
 1. Clarifies the key philosophical concepts in the passage (determinism, free will, moral responsibility, etc.)
@@ -215,7 +215,7 @@ Provide a brief, enlightening explanation that helps the user understand the phi
 }
 
 export async function generatePassageDiscussionResponse(model: AIModel, userMessage: string, passage: string, conversationHistory: any[] = []): Promise<string> {
-  const systemPrompt = `You are an expert philosophical guide for "Human Freedom: Its Scope and Limits" by J.-M. Kuczynski. 
+  const systemPrompt = `You are an expert guide for "Industrial Society and Its Future" by Theodore John Kaczynski. 
 
 You are discussing a specific passage with the user. Engage in thoughtful dialogue by:
 1. Responding directly to their questions and thoughts
@@ -300,7 +300,7 @@ export async function generateAIResponse(model: AIModel, prompt: string, isInstr
   }
   
   const systemPrompt = isInstruction 
-    ? `${paperContext}\n\nYou are helping analyze, modify, or explain the Human Freedom content by J.-M. Kuczynski. Follow the user's instructions precisely while staying true to the philosophical concepts about determinism, free will, moral responsibility, and human agency presented in the document. Keep responses concise unless the user specifically asks for elaboration.
+    ? `${paperContext}\n\nYou are helping analyze, modify, or explain "Industrial Society and Its Future" by Theodore John Kaczynski. Follow the user's instructions precisely while staying true to the concepts about technological determinism, human psychology, industrial society, and social criticism presented in the document. Keep responses concise unless the user specifically asks for elaboration.
 
 CRITICAL FORMATTING RULES:
 - Write in plain text format ONLY
@@ -308,7 +308,7 @@ CRITICAL FORMATTING RULES:
 - Use natural paragraph breaks to separate ideas (double line breaks)
 - Write as if for publication in a book or formal document
 - No bullet points, numbered lists, or formatting markup of any kind`
-    : `${paperContext}${conversationContext}\n\nIMPORTANT: This is a conversation about "The Analysis of Analysis" by J.-M. Kuczynski. Reference our previous discussion when relevant. Provide informative, helpful responses that fully answer questions about analytic philosophy concepts, logical analysis, and philosophical arguments presented in this work. Be clear and thorough while staying focused on the document content.
+    : `${paperContext}${conversationContext}\n\nIMPORTANT: This is a conversation about "Industrial Society and Its Future" by Theodore John Kaczynski. Reference our previous discussion when relevant. Provide informative, helpful responses that fully answer questions about the critique of industrial society, technological determinism, human psychology, and the arguments presented in this manifesto. Be clear and thorough while staying focused on the document content.
 
 CRITICAL FORMATTING RULES:
 - Write in plain text format ONLY
@@ -417,10 +417,10 @@ export async function generateQuiz(model: AIModel, sourceText: string, instructi
   
   const systemPrompt = `${paperContext}
 
-You are helping create a comprehensive quiz/test/exam based on "The Analysis of Analysis" by J.-M. Kuczynski. Follow the user's specific instructions for test format, question types, and requirements.
+You are helping create a comprehensive quiz/test/exam based on "Industrial Society and Its Future" by Theodore John Kaczynski. Follow the user's specific instructions for test format, question types, and requirements.
 
 QUIZ GENERATION INSTRUCTIONS:
-- Create questions that test understanding of analytic philosophy concepts, logical form, meaning theory, and philosophical methodology
+- Create questions that test understanding of the critique of industrial society, technological determinism, human psychology, and the manifesto's arguments
 - Follow the user's specific format requirements (multiple choice, essay, short answer, etc.)
 - Ensure questions are academically rigorous and test genuine comprehension
 - Make questions clear, specific, and well-structured
@@ -512,10 +512,10 @@ export async function generateStudyGuide(model: AIModel, sourceText: string, ins
   
   const systemPrompt = `${paperContext}
 
-You are helping create a comprehensive study guide based on "The Analysis of Analysis" by J.-M. Kuczynski. Follow the user's specific instructions for study guide format, structure, and requirements.
+You are helping create a comprehensive study guide based on "Industrial Society and Its Future" by Theodore John Kaczynski. Follow the user's specific instructions for study guide format, structure, and requirements.
 
 STUDY GUIDE GENERATION INSTRUCTIONS:
-- Create study materials that help understand analytic philosophy concepts, logical analysis, semantic theory, and philosophical methodology
+- Create study materials that help understand the critique of industrial society, technological determinism, human psychology, and social analysis
 - Follow the user's specific format requirements (outlines, summaries, key points, etc.)
 - Ensure content is academically rigorous and promotes genuine comprehension
 - Make information clear, well-organized, and study-friendly
