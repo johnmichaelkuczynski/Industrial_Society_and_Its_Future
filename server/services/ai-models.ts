@@ -15,13 +15,19 @@ When copying code from this code snippet, ensure you also include this informati
 const DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-4-20250514";
 // </important_do_not_delete>
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR || "",
-});
+function getOpenAI() {
+  return new OpenAI({
+    apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY || process.env.OPENAI_API_KEY || "no-key",
+    baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+  });
+}
 
-const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY_ENV_VAR || "",
-});
+function getAnthropic() {
+  return new Anthropic({
+    apiKey: process.env.AI_INTEGRATIONS_ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY || "no-key",
+    baseURL: process.env.AI_INTEGRATIONS_ANTHROPIC_BASE_URL,
+  });
+}
 
 function getModelDisplayName(model: AIModel): string {
   const modelNames = {
@@ -359,7 +365,7 @@ CRITICAL FORMATTING RULES:
 
 async function generateOpenAIResponse(prompt: string, systemPrompt: string): Promise<string> {
   // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
-  const response = await openai.chat.completions.create({
+  const response = await getOpenAI().chat.completions.create({
     model: "gpt-4o",
     messages: [
       { role: "system", content: systemPrompt },
@@ -373,7 +379,7 @@ async function generateOpenAIResponse(prompt: string, systemPrompt: string): Pro
 }
 
 async function generateAnthropicResponse(prompt: string, systemPrompt: string): Promise<string> {
-  const response = await anthropic.messages.create({
+  const response = await getAnthropic().messages.create({
     // "claude-sonnet-4-20250514"
     model: DEFAULT_ANTHROPIC_MODEL,
     system: systemPrompt,
