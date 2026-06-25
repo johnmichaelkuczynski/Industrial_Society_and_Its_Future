@@ -39,6 +39,15 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  const keyChecks = [
+    "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "DEEPSEEK_API_KEY",
+    "PERPLEXITY_API_KEY", "AZURE_SPEECH_KEY", "AZURE_SPEECH_ENDPOINT",
+    "AI_INTEGRATIONS_OPENAI_API_KEY", "AI_INTEGRATIONS_ANTHROPIC_API_KEY"
+  ];
+  log("=== API KEY STATUS ===");
+  keyChecks.forEach(k => log(`${k}: ${process.env[k] ? "✓ SET" : "✗ MISSING"}`));
+  log("=====================");
+
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {

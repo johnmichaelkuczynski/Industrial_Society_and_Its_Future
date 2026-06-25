@@ -37,5 +37,5 @@ args = "npm run dev"
 waitForPort = 5000
 
 [agent]
-integrations = ["perplexity_v0:1.0.0", "javascript_anthropic:1.0.0", "javascript_openai:1.0.0"]
+integrations = ["perplexity_v0:1.0.0", "javascript_anthropic:1.0.0", "javascript_openai:1.0.0", "javascript_anthropic_ai_integrations:2.0.0"]
 stack = "FULLSTACK_JS"
